@@ -1,0 +1,19 @@
+# Performance engineering
+
+Measure baseline and representative workload before changing engine. Record device/browser, dataset size, route, network, build mode and method. Test cold/warm and interactions; distinguish synthetic lab from real-user field metrics. Default web field goals at p75 where measurable: LCP <=2.5s, INP <=200ms, CLS <=0.1. For internal tools also measure time-to-first-usable-data, query-to-paint, table scroll/drag responsiveness and memory. These are goals, not automatic pass from a single local trace. Agree route-specific bundle budget; if none, report gzip/brotli and raw JS/CSS delta, justify any meaningful increase rather than pretending a universal cap. Target smooth 60Hz interactions (~16.7ms/frame including browser work) on target device; don't claim FPS without measurement.
+
+## Techniques in priority order
+1. Remove unnecessary work and dependency overlap; native when enough, avoid full library import if modular imports supported, route-level code splitting, lazy-load heavy editor/chart off initial route. Handle load failure and SSR/client-only gracefully; avoid hydration mismatch.
+2. Fetch only needed data (server filtering/pagination, cursor where appropriate); cancel stale requests, dedupe and cache with correct user/permission/filter scope; no N+1 per widget/cell. Don't send entire ledger to browser. Stable state and keys; avoid global state update per pointer movement.
+3. Virtualize after workload evidence (table/list/grid), tune overscan, dynamic heights, focus/scroll restoration; server pagination still needed for huge datasets; virtualization reduces DOM not network. Test print/export/search and screen reader fallback.
+4. Reduce DOM/style/layout churn; batch reads/writes, debounce expensive queries, throttle high-frequency UI via RAF/engine, use CSS transform/opacity when appropriate; avoid blanket memoization and will-change. Lazy image, fixed ratio, responsive assets, priority only for actual LCP.
+5. Offload expensive computation to worker only after profiling; account for transfer/copy overhead, cleanup and failure. For canvas use culling/layer cache and release resources. For chart use truthful aggregation/decimation and resize throttling.
+6. Clean listeners, observers, timers, animation, worker, chart and object URLs; test route revisits for leaks. Respect battery/reduced motion/background.
+
+## Benchmark plan
+Choose typical, high, and stress dataset from product/API (synthetic fixtures allowed in test only). Capture baseline and after on same setup; include interaction p50/p95 if sample supports it, render counts/long tasks/memory, build sizes, screenshot/trace. Test slow device/network and error paths. If tools unavailable mark not measured and provide runnable checks; never fabricate numbers. Reject regression that violates budget or hurts critical UX; explain tradeoff if accepted by owner.
+
+References: https://web.dev/articles/vitals ; https://tanstack.com/virtual/latest/docs/introduction ; https://motion.dev/docs/performance
+
+## Adaptive performance budget
+Establish workload, device/browser, data size, network, interaction rate and baseline before choosing budget. For web consider field/lab distinctions, startup payload, input latency, layout stability, scroll frame pacing, memory and update cost as relevant; no universal numeric thresholds substitute for actual target. Avoid introducing virtualization for tiny lists, memoization everywhere, GPU canvas for ordinary tables, or heavy animation to hide latency. Lazy load noncritical engine, not primary action. Compare baseline and after under same conditions; note sample and variability. Prefer correctness and recoverability over cosmetic benchmark improvements.

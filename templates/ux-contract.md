@@ -1,0 +1,22 @@
+# UX contract — [feature]
+- Route/module, owner, date:
+- User/job, frequency, primary action:
+- Stack, browser/platform, scope:
+- Existing component/token/engine to reuse:
+- Data source, volume typical/max, permission, precision/domain constraints:
+- Required patterns (must-have vs optional):
+- Visual hierarchy/density/layout family:
+- State model and state owner (loading, empty, error, disabled, success, permission, offline if relevant):
+- Pointer/keyboard/touch interaction, focus and cancel:
+- Responsive behavior and reduced motion:
+- Persistence, schema version and fallback:
+- Performance workload and budget:
+- Acceptance criteria (observable):
+- Out of scope / assumptions / risks:
+
+- V2 mode + modifiers, L0–L5 scope ceiling, risk/complexity per capability:
+- Evidence of problem (or explicit design preference), known facts vs assumptions:
+- Intended delta and locked invariants/dimensions:
+- Must / should / could / not-now; reasons for optional additions:
+- Motion purpose/trigger/profile, none if unnecessary, reduced-motion behavior:
+- Stop condition and measurable/user-observable outcomes:
